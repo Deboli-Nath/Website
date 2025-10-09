@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="C:\xampp\htdocs\PHP60\css\style.css">
+
+    <link rel="stylesheet" href="C:\xampp\htdocs\PHP60\css\responsive.css">
+
+    <link rel="stylesheet" href="css/icons/css/all.min.css">
+
+    <title>Home Page</title>
+</head>
+
+<body>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js" integrity="sha384-+sLIOodYLS7CIrQpBjl+C7nPvqq+FbNUBDunl/OZv93DB7Ln/533i8e/mZXLi/P+" crossorigin="anonymous"></script>  
+
+<nav class="navbar">
+  <div class="logo">ShopEase</div>
+  <input type="checkbox" id="menu-toggle" class="menu-toggle">
+  <label for="menu-toggle" class="hamburger">&#9776;</label>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+      <li>
+        <a href="#" class="cart-icon">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count">0</span>
+        </a>
+      </li>
+      <li class="account-dropdown">
+        <a href="#" class="account-icon" onclick="toggleDropdown(event)">
+          <i class="fas fa-user-circle"></i>
+        </a>
+        <ul class="dropdown-menu hidden">
+          <li><a href="#" onclick="showLogin()">Login/Sign Up</a></li>
+          <li><a href="#" onclick="showOrders()">Orders</a></li>
+          <li><a href="#" onclick="showWishlist()">Wishlist</a></li>
+          <li class="sub-dropdown">
+            <a href="account.html">Manage Account</a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+<!--Banners-->
+<section id="home" class="home pt-5 overflow-hidden">
+  <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+
+    <ol class="carousel-indicators">
+      <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+      <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+      <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+    </ol>
+
+    <div class="carousel-inner">
+
+
+      <div class="carousel-item active">
+        <div class="home-banner home-banner-1">
+          <div class="home-banner-text">
+            <h1>Women</h1>
+            <h2>Payday Sale</h2>
+            <a href="#" class="btn btn-danger text-uppercase mt-4">View Products</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <div class="home-banner home-banner-2">
+          <div class="home-banner-text">
+            <h1>Men's Special</h1>
+            <h2>Rs. 500 Onwards</h2>
+            <a href="#" class="btn btn-danger text-uppercase mt-4">View Products</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <div class="home-banner home-banner-3">
+          <div class="home-banner-text">
+            <h1>Festive Collection</h1>
+            <h2>30% Off</h2>
+            <a href="#" class="btn btn-danger text-uppercase mt-4">View Products</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="sr-only">Previous</span>
+    </a>
+    <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="sr-only">Next</span>
+    </a>
+
+  </div>
+
+ <!-- Offer section -->
+  <div class="offers">
+    <div class="container">
+      <div class="row">
+
+       <div class="col-sm-6 col-lg-4 mb-lg-0 mb-4">
+       <a href="#">
+        <div class="offer-box text-center position-relative">
+        <div class="offer-inner">
+        <div class="offer-image position-relative overflow-hidden">
+        <img decoding="async" src="css/images/offer1.jpg" alt="Offers" class="img-fluid">
+        <div class="offer-overlay"></div>
+        </div>
+        <div class="offer-info">
+        <div class="offer-info-inner">
+        <p class="heading-bigger text-capitalize">60 Sale%</p>
+        <p class="offer-title-1 text-uppercase font-weight-bold">Don't Miss This Chance</p>
+        <button type="button" class="btn btn-outline-danger text-uppercase mt-4">Shop Now</button>
+        </div> 
+        </div>
+        </div>
+       </div>
+       </a>
+       </div>
+
+      <div class="col-sm-6 col-lg-4 mb-lg-0 mb-4 d-flex flex-column justify-content-between">
+        <a href="#">
+        <div class="offer-box text-center position-relative mb-4 mb-sm-0 mb-lg-0">
+        <div class="offer-inner">
+        <div class="offer-image position-relative overflow-hidden">
+        <img decoding="async" src="css/images/offer2.jpg" alt="Offers" class="img-fluid">
+        <div class="offer-overlay"></div>
+        </div>
+        <div class="offer-info">
+        <div class="offer-info-inner">
+        <p class="heading-bigger text-capitalize">35% Sale</p>
+        <p class="offer-title-1 text-uppercase font-weight-bold">Don't Miss This Chance</p>
+        <button type="button" class="btn btn-outline-danger text-uppercase mt-4">Shop Now</button>
+        </div> 
+        </div>
+        </div>
+        </div>
+        </a>
+        <a href="#">
+        <div class="offer-box text-center position-relative">
+        <div class="offer-inner">
+        <div class="offer-image position-relative overflow-hidden">
+        <img decoding="async" src="css/images/offer3.jpg" alt="Offers" class="img-fluid">
+         <div class="offer-overlay"></div>
+         </div>
+         <div class="offer-info">
+         <div class="offer-info-inner">
+         <p class="heading-bigger text-capitalize">50% Sale</p>
+         <p class="offer-title-1 text-uppercase font-weight-bold">Don't Miss This Chance</p>
+         <button type="button" class="btn btn-outline-danger text-uppercase mt-4">Shop Now</button>
+         </div> 
+         </div>
+         </div>
+         </div>
+         </a>
+         </div>
+
+        <div class="offer-4-5 col-sm-6 col-lg-4 mb-lg-0 mb-4 d-flex flex-column justify-content-between ">
+
+        <a href="#">
+        <div class="offer-box text-center position-relative mb-4 mb-sm-0 mb-lg-0">
+        <div class="offer-inner">
+        <div class="offer-image position-relative overflow-hidden">
+        <img decoding="async" src="css/images/offer4.jpg" alt="Offers" class="img-fluid">
+        <div class="offer-overlay"></div>
+        </div>
+        <div class="offer-info">
+        <div class="offer-info-inner">
+        <p class="heading-bigger text-capitalize">40% Off</p>
+        <p class="offer-title-1 text-uppercase font-weight-bold">Don't Miss This Chance</p>
+        <button type="button" class="btn btn-outline-danger text-uppercase mt-4">Shop Now</button>
+        </div> 
+        </div>
+        </div>
+        </div>
+        </a>
+        <a href="#">
+        <div class="offer-box text-center position-relative">
+        <div class="offer-inner">
+        <div class="offer-image position-relative overflow-hidden">
+        <img decoding="async" src="css/images/offer5.jpg" alt="Offers" class="img-fluid">
+         <div class="offer-overlay"></div>
+         </div>
+         <div class="offer-info">
+         <div class="offer-info-inner">
+         <p class="heading-bigger text-capitalize">70% Sale</p>
+         <p class="offer-title-1 text-uppercase font-weight-bold">Don't Miss This Chance</p>
+         <button type="button" class="btn btn-outline-danger text-uppercase mt-4">Shop Now</button>
+         </div> 
+         </div>
+         </div>
+         </div>
+         </a>
+         </div>
+        </div>
+      </div>
+     </div>
+</section>
+
+<!--Products section-->
+
+<section id="products" class="products">
+  <div class="container">
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="headline text-center mb-5">
+          <h2 class="pb-3 position-relative d-inline-block">PRODUCTS</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+
+      <div class="col-sm-6 col-lg-4">
+        <div class="product-list text-center mb-4">
+
+          <div class="product-image position-relative">
+            <a href="details.html">
+              <img decoding="async" src="css/images/pro1.jpg" alt="Pajama Set" class="img-fluid">
+            </a>
+            <a href="wishlist.html" class="wishlist-btn" aria-label="Add to wishlist">
+              <i class="far fa-heart"></i>
+            </a>
+            <span class="sale">Sale</span>
+          </div>
+
+          <div class="product-name pt-3">
+            <a href="details.html" class="product-title d-block mb-2">
+              Pajama Set
+            </a>
+            <p class="mb-0 amount">Rs. 700.00 <del> Rs. 790.00</del></p>
+            <div class="py-1">
+              <span class="fas fa-star"></span>
+              <span class="fas fa-star"></span>
+              <span class="fas fa-star"></span>
+              <span class="fas fa-star"></span>
+              <span class="fas fa-star"></span>
+            </div>
+            <a href="cart.html" class="add_to_Card">ADD TO CART</a>
+          </div>
+
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="product-list text-center mb-4">
+
+          <div class="product-image position-relative">
+            <a href="details.html">
+              <img decoding="async" src="css/images/pro2.jpg" alt="Red Festive Kurti" class="img-fluid">
+            </a>
+            <a href="wishlist.html" class="wishlist-btn" aria-label="Add to wishlist">
+              <i class="far fa-heart"></i>
+            </a>
+          </div>
+
+          <div class="product-name pt-3">
+            <a href="details.html" class="product-title d-block mb-2">
+              Red Festive Kurti
+            </a>
+            <p class="mb-0 amount">Rs. 950</p>
+            <div class="py-1">
+              <span class="fas fa-star"></span>
+              <span class="fas fa-star"></span>
+              <span class="fas fa-star"></span>
+              <span class="fas fa-star"></span>
+              <span class="far fa-star"></span>
+            </div>
+            <a href="cart.html" class="add_to_Card">ADD TO CART</a>
+          </div>
+
+        </div>
+      </div>
+
+            <div class="col-sm-6 col-lg-4">
+        <div class="product-list text-center mb-4">
+
+          <div class="product-image position-relative">
+            <a href="details.html">
+              <img decoding="async" src="css/images/pro3.jpg" alt="White Sneaker" class="img-fluid">
+            </a>
+            <a href="wishlist.html" class="wishlist-btn" aria-label="Add to wishlist">
+              <i class="far fa-heart"></i>
+            </a>
+          </div>
+
+          <div class="product-name pt-3">
+            <a href="details.html" class="product-title d-block mb-2">
+              White Sneakers
+            </a>
+            <p class="mb-0 amount">Rs. 599.00</p>
+            <div class="py-1">
+              <span class="fas fa-star"></span>
+              <span class="fas fa-star"></span>
+              <span class="fas fa-star"></span>
+              <span class="fas fa-star"></span>
+              <span class="fas fa-star"></span>
+            </div>
+            <a href="cart.html" class="add_to_Card">ADD TO CART</a>
+          </div>
+
+        </div>
+      </div>
+
+            <div class="col-sm-6 col-lg-4">
+        <div class="product-list text-center mb-4">
+
+          <div class="product-image position-relative">
+            <a href="details.html">
+              <img decoding="async" src="css/images/pro4.jpg" alt="Red T-Shirt" class="img-fluid">
+            </a>
+            <a href="wishlist.html" class="wishlist-btn" aria-label="Add to wishlist">
+              <i class="far fa-heart"></i>
+            </a>
+          </div>
+
+          <div class="product-name pt-3">
+            <a href="details.html" class="product-title d-block mb-2">
+              Red T-Shirt
+            </a>
+            <p class="mb-0 amount">Rs. 400.00</p>
+            <div class="py-1">
+              <span class="fas fa-star"></span>
+              <span class="fas fa-star"></span>
+              <span class="fas fa-star"></span>
+              <span class="fas fa-star"></span>
+              <span class="far fa-star"></span>
+            </div>
+            <a href="cart.html" class="add_to_Card">ADD TO CART</a>
+          </div>
+
+        </div>
+      </div>
+
+            <div class="col-sm-6 col-lg-4">
+        <div class="product-list text-center mb-4">
+
+          <div class="product-image position-relative">
+            <a href="details.html">
+              <img decoding="async" src="css/images/pro5.jpg" alt="Yellow Cap" class="img-fluid">
+            </a>
+            <a href="wishlist.html" class="wishlist-btn" aria-label="Add to wishlist">
+              <i class="far fa-heart"></i>
+            </a>
+          </div>
+
+          <div class="product-name pt-3">
+            <a href="details.html" class="product-title d-block mb-2">
+              Yellow Cap
+            </a>
+            <p class="mb-0 amount">Rs. 250.00</p>
+            <div class="py-1">
+              <span class="fas fa-star"></span>
+              <span class="fas fa-star"></span>
+              <span class="fas fa-star"></span>
+              <span class="fas fa-star"></span>
+              <span class="fas fa-star"></span>
+            </div>
+            <a href="cart.html" class="add_to_Card">ADD TO CART</a>
+          </div>
+
+        </div>
+      </div>
+
+
+   <div class="col-sm-6 col-lg-4">
+        <div class="product-list text-center mb-4">
+
+          <div class="product-image position-relative">
+            <a href="details.html">
+              <img decoding="async" src="css/images/pro6.jpg" alt="Maroon Coat" class="img-fluid">
+            </a>
+            <a href="wishlist.html" class="wishlist-btn" aria-label="Add to wishlist">
+              <i class="far fa-heart"></i>
+            </a>
+            <span class="sale">Sale</span>
+          </div>
+
+          <div class="product-name pt-3">
+            <a href="details.html" class="product-title d-block mb-2">
+              Maroon Coat
+            </a>
+            <p class="mb-0 amount">Rs. 1000.00 <del>Rs. 1280.00</del></p>
+            <div class="py-1">
+              <span class="fas fa-star"></span>
+              <span class="fas fa-star"></span>
+              <span class="fas fa-star"></span>
+              <span class="fas fa-star"></span>
+              <span class="fas fa-star"></span>
+            </div>
+            <a href="cart.html" class="add_to_Card">ADD TO CART</a>
+          </div>
+
+        </div>
+      </div>      
+    </div>
+
+ <!-- Payday Sale -->
+        <div class="overflow-hidden my-5">
+          <div class="row">
+            <div class="col-sm-12 up_to_off">
+              <img decoding="async" src="css/images/off.jpg" alt="offers" class="img-fluid w-100"> 
+              <div class="up_to_content">
+                <h2>PAYDAY SALE!</h2>
+                <p>Spend a minimum of Rs. 2,000 and get awesome gift vouchers</p>
+              </div>
+            </div>
+          </div>
+        </div>
+       </div>
+     </section>
+
+     <!--Review Section-->
+
+     <section class="review" id="review">
+      <h1 class="review__heading">Customer's <span>Review</span></h1>
+      <div class="box__container">
+        <div class="box">
+          <div class="stars">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Rerum sed vero, inventore quasi animi tempore? Quis iste velit modi error, labore cumque ipsa placeat in cupiditate, earum veritatis, nihil saepe!</p>
+        <div class="user">
+          <img src="css/images/person1.jpg">
+          <div class="user__info">
+            <h3>Riya De</h3>
+            <span>happy customer</span>
+          </div>
+        </div>
+        <span><i class="fas fa-quote-right"></i></span>
+      </div>
+
+          <div class="box">
+          <div class="stars">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Rerum sed vero, inventore quasi animi tempore? Quis iste velit modi error, labore cumque ipsa placeat in cupiditate, earum veritatis, nihil saepe!</p>
+        <div class="user">
+          <img src="css/images/person1.jpg">
+          <div class="user__info">
+            <h3>Riya De</h3>
+            <span>happy customer</span>
+          </div>
+        </div>
+        <span><i class="fas fa-quote-right"></i></span>
+      </div>
+
+          <div class="box">
+          <div class="stars">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Rerum sed vero, inventore quasi animi tempore? Quis iste velit modi error, labore cumque ipsa placeat in cupiditate, earum veritatis, nihil saepe!</p>
+        <div class="user">
+          <img src="css/images/person1.jpg">
+          <div class="user__info">
+            <h3>Riya De</h3>
+            <span>happy customer</span>
+          </div>
+        </div>
+         <span><i class="fas fa-quote-right"></i></span>
+      </div>
+
+      </div>
+     </section>
+
+     <!--About Section-->
+
+      <section id = "about" class = "py-5">
+        <div class = "container about__container">
+            <div class = "row gy-lg-5 align-items-center">
+                <div class = "col-lg-6 order-lg-1 text-center text-lg-start">
+                    <div class = "title pt-3 pb-5">
+                        <h2 class = "position-relative d-inline-block ms-4 font-weight-bold">About Us</h2>
+                    </div>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Earum velit culpa, maxime saepe esse quaerat quas itaque id? Eligendi obcaecati veritatis voluptatum veniam dignissimos dicta ipsum numquam nostrum iste in?</p>
+                </div>
+                <div class = "col-lg-6 order-lg-0">
+                    <img src = "css/images/about.jpg" alt = "" class = "img-fluid">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+<section id="contact" class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="position-relative d-inline-block font-weight-bold">Contact Us</h2>
+    
+    </div>
+
+    <div class="row align-items-center">
+      <!-- Form -->
+      <div class="col-lg-6 mb-4 mb-lg-0">
+        <form action="" method="post">
+          <input type="text" class="form-control" placeholder="Your Name" required>
+          <input type="email" class="form-control" placeholder="Your Email" required>
+          <textarea class="form-control" rows="5" placeholder="Your Message" required></textarea>
+          <button type="submit" class="btn btn-primary mt-3">Send Message</button>
+        </form>
+      </div>
+
+      <div class="col-lg-6 text-center">
+        <img src="css/images/offer4.jpg" alt="Contact Image" class="img-fluid rounded">
+      </div>
+    </div>
+    
+
+    <div class="row text-center mt-5 contact__headings"> 
+      <div class="col-md-4 mb-4 mb-md-0"> 
+        <h5>Address</h5> <p>123 Salt Lake, Sector V</p> 
+      </div> <div class="col-md-4 mb-4 mb-md-0"> 
+        <h5>Phone</h5> 
+        <p>+99999999</p> 
+      </div> <div class="col-md-4"> 
+        <h5>Email</h5> 
+        <p>shopeease@gmail.com</p> 
+      </div> 
+    </div> 
+  </div> 
+</section>
+
+
+<!--Footer-->
+
+   <footer>
+  <div class="footer__container section__container">
+    <div class="footer__col">
+      <div class="footer__logo">
+        <a href="#">ShopEase</a>
+      </div>
+      <p>Style your wardrobe with our high-end fashion</p>
+      <ul class="footer__socials">
+        <li><a href="#"><i class="fa-brands fa-facebook"></i></a></li>
+        <li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
+        <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
+        <li><a href="#"><i class="fa-brands fa-linkedin"></i></a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h4>Company</h4>
+      <ul class="footer__links">
+        <li><a href="#">About</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#">Support</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h4>Quick Links</h4>
+      <ul class="footer__links">
+        <li><a href="#">Store Location</a></li>
+        <li><a href="#">Order Tracking</a></li>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">FAQs</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h4>Legal</h4>
+      <ul class="footer__links">
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__bar">
+    Copyright © 2024 ShopEase. All rights reserved.
+  </div>
+</footer>

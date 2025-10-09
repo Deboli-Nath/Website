@@ -1,0 +1,539 @@
+
+
+@media (min-width: 1031px) {
+    /*Footer*/
+  .footer__container {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+}@media (max-width:1030px){
+    /* Home CSS */ 
+    .home .home-banner-1,
+    .home .home-banner-3{
+        background-position: 65% center;
+        min-height: 550px;
+    }
+    .home .home-banner-2{
+        background-position: 95% center;
+        min-height: 550px;
+    }
+    .home .home-banner .home-banner-text{
+        transform: translate(-80%, -50%);
+    }
+    .home .home-banner-2 .home-banner-text{
+        transform: translate(-20%, -45%);
+    }
+
+    /* Offer CSS */
+    .offers .offer-box .offer-info .heading-bigger{
+        font-size: 3rem;
+    }
+
+    /*Footer*/
+    .footer__container {
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 2rem 2rem;
+  }
+
+}
+      
+@media (max-width:920px){
+  /*Navbar*/
+  .navbar {
+    padding: 10px 20px;
+  }
+
+  .logo {
+    font-size: 28px;
+  }
+
+  .nav-links {
+    gap: 15px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .nav-links li a {
+    font-size: 24px;
+  }
+
+  .cart-count {
+    font-size: 20px;
+    top: -6px;
+    right: -6px;
+  }
+
+  .nav-links li {
+    flex-shrink: 0;
+  }
+
+  .account-dropdown .dropdown-menu {
+    display: none;
+  }
+    /* Home CSS */ 
+    .home .home-banner .home-banner-text{
+        transform: translate(-63%, -50%)
+    }
+    .home .home-banner-2{
+        background-position: 90% center;
+        min-height: 550px;
+    }
+     .home .home-banner-2 .home-banner-text{
+        transform: translate(-45%, -50%);
+    }
+    /* Offer CSS */
+    .offers .offer-box .offer-info .heading-bigger{
+        font-size: 3rem;
+    }
+       /* PAYDAY CSS */
+    .products .up_to_content h {
+      font-size: 2rem;
+   }
+    .products .up_to_content p {
+      font-size: 1rem;
+    }
+
+    /* Review CSS */ 
+     .review .box__container {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+  .review .box__container .box .fa-quote-right {
+    font-size: 5rem;
+    bottom: 1rem;
+    right: -0.5rem;
+  }
+
+  /*About*/
+
+   #about h2 {
+    font-size: 3rem;
+    margin-bottom:0rem;
+  }
+  #about p {
+    font-size: 1.4rem;
+    margin-top:0rem;
+    padding-top:0;
+  }
+
+  /*Contact*/
+  #contact .row.align-items-center {
+    flex-direction: column-reverse;
+  }
+
+  #contact form {
+    margin-bottom: 2rem;
+  }
+  #contact h2{
+    font-size: 3rem;
+  }
+  /*footer*/
+
+  .footer__container {
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 2rem 2rem;
+  }
+
+    
+}
+
+@media (max-width:768px){ 
+  .navbar {
+    flex-wrap: wrap;
+    padding: 12px 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    width: 100%;
+  }
+
+  .hamburger {
+    display: block;
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    z-index: 1001;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: auto;
+    min-width: 200px;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(90deg, var(--var-orange), var(--var-yellow));
+    padding: 0;
+    gap: 0px;
+    display: none;       
+    z-index: 999;
+  }
+  .navbar .logo{
+    font-size: 30px;
+  }
+  .nav-links li {
+    width: 100%;
+    text-align: center;
+  }
+
+.navbar .nav-links li a i {
+  font-size: 20px !important;
+}
+
+.navbar .cart-count {
+  font-size: 20px !important;
+  padding: 2px 4px;
+}
+
+  .nav-links li a {
+    display: block;
+    width: 100%;
+    padding: 8px 0;
+    font-size: 20px !important;
+  }
+  #menu-toggle:checked ~ .nav-links {
+    display: flex;
+  }
+
+     /* Home CSS */ 
+     .home .home-banner-1,
+     .home .home-banner-3{
+         background-position:80% center;
+         min-height: 450px;
+     }
+     .home .home-banner .home-banner-text{
+         text-align: center;
+         width:90%;
+         transform:translate(-50%,-10%);
+         color:orangered;   
+     }
+     .home .home-banner .home-banner-text h1{
+         font-size: 2.8rem;
+     }
+     .home .home-banner .home-banner-text h2{
+         font-size: 1.2rem;
+     }
+     .home .home-banner-2{
+        background-position: 70% center;
+        min-height: 450px;
+    }
+     .home .home-banner-2 .home-banner-text{
+        text-align: center;
+         width:90%;
+        transform: translate(-70%, -10%);
+    }
+     .home .home-banner .home-banner-text .btn-danger{
+         padding:0.5rem 1.5rem;
+     }
+     .home .slider-icon{
+         font-size: 2rem;
+     } 
+
+     /* Product CSS- Payday */ 
+     .products .up_to_content h2{
+         font-size: 2rem;
+         padding-bottom: 1.5rem;
+     }
+     .products .up_to_content p {
+      font-size: 1rem;
+      white-space: normal;
+   }
+
+     /* Review CSS */ 
+      .review .box__container {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.2rem;
+  }
+  .review .box__container .box .fa-quote-right {
+    font-size: 3.8rem;
+    bottom: 1rem;
+    right: -0.6rem;
+  }
+  .review .box__container .box{
+    padding: 1rem;
+  }
+  .review .box__container .box p {
+    font-size: 0.95rem;
+  }
+  .review .box__container .box .user h3 {
+    font-size: 1.6rem;
+    margin-bottom: 0rem;
+  }
+  .review .box__container .box .user span {
+    font-size: 0.9rem;
+    margin-top: 0rem;
+    padding-top: 0rem;
+  }
+  .review .box__container .box .stars i{
+    font-size: 1.4rem;
+  }
+/*About Section*/
+
+  #about h2 {
+    font-size: 2rem;
+  }
+  #about p {
+    font-size: 1.3rem;
+  }
+
+  /*Contact*/
+  #contact h2 {
+    font-size: 2rem;
+  }
+
+  #contact form .form-control {
+    font-size: 0.95rem;
+  }
+
+  #contact form button {
+    font-size: 1rem;
+  }
+   #contact .contact__headings h5 {
+    font-size: 0.8rem !important;
+     margin-bottom: 0rem !important; 
+}
+
+#contact .contact__headings p {
+    font-size: 0.6rem !important;
+     margin-bottom: 0rem !important; 
+     margin-top: 0 !important;
+}
+ #contact .contact__headings .col-md-4 {
+    margin-bottom: 0 !important;
+    padding-left: 0.5rem !important;   
+    padding-right: 0.5rem !important;
+  }
+  #contact .contact__headings {
+    margin-top: 0rem !important; 
+  }
+  #contact .row.align-items-center{
+    margin-bottom: 0 !important;
+  }
+  
+  /*footer*/
+
+ .footer__container {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem; 
+    padding: 0 1rem; 
+  }
+
+  .footer__col p {
+    max-width: 100%; 
+  }
+
+  .footer__socials a {
+    width: 32px;
+    height: 32px;
+    font-size: 1.1rem;
+  }
+   .footer__container .footer__col .footer__logo a{
+    font-size:1.5rem;
+  }
+}
+
+@media (max-width:330px){ 
+  /*Navbar*/
+    .navbar {
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+  }
+
+  .hamburger {
+    display: block;
+    font-size: 24px; 
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    z-index: 1001;
+  }
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: auto; 
+    min-width: 160px;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(90deg, var(--var-orange), var(--var-yellow));
+    padding: 0;
+    gap: 0;
+    display: none;
+    z-index: 999;
+  }
+
+  .nav-links li {
+    width: 100%;
+    text-align: center;
+  }
+  .navbar .logo{
+    font-size: 20px;
+  }
+
+  .navbar .nav-links li a i {
+  font-size: 12px !important;
+}
+
+.navbar .cart-count {
+  font-size: 12px !important;
+  padding: 2px 4px;
+}
+
+  .nav-links li a {
+    display: block;
+    width: 100%;
+    padding: 6px 0;
+    font-size: 12px !important;     
+  }
+
+  #menu-toggle:checked ~ .nav-links {
+    display: flex;
+  }
+
+    /* Home CSS */ 
+    .home .home-banner .home-banner-text h2{
+        font-size: 1rem;
+    }
+
+    /* Product CSS */ 
+    .products .up_to_content h2{
+        font-size: 0.625rem;
+    }
+    .headline h2{
+        font-size: 2rem;
+    }
+    /*payday*/
+    .products .up_to_content h {
+      font-size: 1.2rem;
+   }
+    .products .up_to_content p {
+      font-size: 0.5rem;
+      white-space: normal;
+   }
+
+   /*Review*/
+
+    .review .box__container {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+    padding: 0.5rem;
+  }
+  .review .review__heading {
+    font-size:2rem;
+  }
+  .review .box__container .box {
+    padding: 1rem;
+  }
+  .review .box__container .box p {
+    font-size: 0.85rem;
+  }
+  .review .box__container .box .user h3 {
+    font-size: 1.2rem;
+  }
+  .review .box__container .box .user span {
+    font-size: 0.8rem;
+  }
+  .review .box__container .box .fa-quote-right {
+    font-size: 3rem;
+    bottom: 1rem;
+    right: -0.5rem;
+  }
+
+  /*About Section*/
+
+  #about h2 {
+    font-size: 2rem;
+    margin-bottom: 0rem;
+  }
+  #about p {
+    font-size: 0.85rem;
+    margin-top: 0rem;
+    padding-top: 0rem;
+  }
+
+  /*Contact section*/
+
+   #contact h2 {
+    font-size: 2rem;
+  }
+
+  #contact form .form-control {
+    font-size: 0.85rem;
+    padding: 0.6rem 0.8rem;
+  }
+
+  #contact form button {
+    font-size: 0.9rem;
+    padding: 0.6rem 1.5rem;
+  }
+    #contact .contact__headings h5 {
+    font-size: 0.6rem !important;
+     margin-bottom: 0rem !important; 
+}
+
+#contact .contact__headings p {
+    font-size: 0.4rem !important;
+     margin-bottom: 0rem !important; 
+     margin-top: 0 !important;
+}
+ #contact .contact__headings .col-md-4 {
+    margin-bottom: 0 !important;
+    padding-left: 0.5rem !important;   
+    padding-right: 0.5rem !important;
+  }
+  #contact .contact__headings {
+    margin-top: 0rem !important; 
+  }
+  #contact .row.align-items-center{
+    margin-bottom: 0 !important;
+  }
+
+  /*Footer*/
+
+  .footer__container {
+    grid-template-columns: 1fr; 
+    gap: 1rem;
+    padding: 0 0.5rem;
+  }
+
+  .footer__col h4 {
+    font-size: 0.9rem; 
+  }
+
+  .footer__col p {
+    font-size: 0.7rem;
+  }
+
+  .footer__socials {
+    gap: 0.5rem; 
+  }
+
+  .footer__socials a {
+    width: 28px;
+    height: 28px;
+    font-size: 0.5rem;
+  } 
+
+  .footer__links{
+    font-size: 0.6rem;
+  }
+
+  .footer__container .footer__col .footer__logo a{
+    font-size:1rem;
+  }
+
+  .footer__bar{
+    font-size:0.6rem;
+  }
+}
+
+
