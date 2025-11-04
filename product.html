@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clothing Store</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="C:\MyGitHub\Website\css\styles.css">
+  <link rel="stylesheet" href="C:\MyGitHub\Website\css\responsivity.css">
+  <link rel="stylesheet" href="css/icons/css/all.min.css">
+</head>
+<body>
+
+  <nav class="navbar">
+  <div class="logo">ShopEase</div>
+  <input type="checkbox" id="menu-toggle" class="menu-toggle">
+  <label for="menu-toggle" class="hamburger">&#9776;</label>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+      <li>
+        <a href="#" class="cart-icon">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count">0</span>
+        </a>
+      </li>
+      <li class="account-dropdown">
+        <a href="#" class="account-icon" onclick="toggleDropdown(event)">
+          <i class="fas fa-user-circle"></i>
+        </a>
+        <ul class="dropdown-menu hidden">
+          <li><a href="#" onclick="showLogin()">Login/Sign Up</a></li>
+          <li><a href="#" onclick="showOrders()">Orders</a></li>
+          <li><a href="#" onclick="showWishlist()">Wishlist</a></li>
+          <li class="sub-dropdown">
+            <a href="account.html">Manage Account</a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+  <div class="container mt-3 main-body">
+<!-- Category Buttons -->
+<div class="category-tabs">
+  <button class="active" data-category="all">All</button>
+  <button data-category="men">Men</button>
+  <button data-category="women">Women</button>
+  <button data-category="kids">Kids</button>
+</div>
+
+<!-- Sort + Filter Controls -->
+<div class="d-flex justify-content-between align-items-center container mb-4">
+  <div>
+    <select id="sortSelect" class="form-select">
+      <option value="recommended" class="form-option">Recommended</option>
+      <option value="new" class="form-option">New Arrivals</option>
+      <option value="priceLow" class="form-option">Price: Low to High</option>
+      <option value="priceHigh" class="form-option">Price: High to Low</option>
+      <option value="rating" class="form-option">Customer Rating</option>
+    </select>
+  </div>
+  <button class="btn btn-outline-danger" id="filterBtn">Filter</button>
+</div>
+
+<!-- Product Grid -->
+<section id="products" class="products container">
+  <div class="row" id="productGrid"></div>
+</section>
+
+<!-- Filter Popup -->
+<div class="filter-popup" id="filterPopup">
+  <div class="filter-content">
+    <span class="close-btn" id="closeFilter">&times;</span>
+    <h5 class="mb-3">Filter</h5>
+
+    <!-- Price Range -->
+    <div class="mb-4">
+      <h6>Price Range</h6>
+      <div class="d-flex gap-2 align-items-center">
+        <input type="number" id="minPrice" class="form-control" placeholder="Min ₹" min="0">
+        <span>-</span>
+        <input type="number" id="maxPrice" class="form-control" placeholder="Max ₹" min="0">
+      </div>
+    </div>
+    
+    <!-- Color Filter -->
+    <h6>Color</h6>
+    <div><input type="checkbox" id="selectAllColors"> Select All</div>
+    <div id="colorOptions" class="d-flex flex-wrap">
+      <div class="color-box" data-color="black" style="background:black;"></div>
+      <div class="color-box" data-color="red" style="background:red;"></div>
+      <div class="color-box" data-color="blue" style="background:blue;"></div>
+      <div class="color-box" data-color="pink" style="background:pink;"></div>
+      <div class="color-box" data-color="green" style="background:green;"></div>
+      <div class="color-box" data-color="yellow" style="background:yellow;"></div>
+      <div class="color-box" data-color="white" style="background:white;border:2px solid #ccc;"></div>
+    </div>
+
+    <!-- Size Filter -->
+    <h6 class="mt-3">Size</h6>
+    <div><input type="checkbox" id="selectAllSizes"> Select All</div>
+    <div id="sizeOptions" class="d-flex flex-wrap">
+      <div class="form-check m-1"><input type="checkbox" class="form-check-input size-check" value="XS"><label class="form-check-label">XS</label></div>
+      <div class="form-check m-1"><input type="checkbox" class="form-check-input size-check" value="S"><label class="form-check-label">S</label></div>
+      <div class="form-check m-1"><input type="checkbox" class="form-check-input size-check" value="M"><label class="form-check-label">M</label></div>
+      <div class="form-check m-1"><input type="checkbox" class="form-check-input size-check" value="L"><label class="form-check-label">L</label></div>
+      <div class="form-check m-1"><input type="checkbox" class="form-check-input size-check" value="XL"><label class="form-check-label">XL</label></div>
+      <div class="form-check m-1"><input type="checkbox" class="form-check-input size-check" value="XXL"><label class="form-check-label">XXL</label></div>
+    </div>
+
+    <!-- Sale Filter -->
+    <div class="form-check mt-3">
+      <input class="form-check-input" type="checkbox" value="" id="saleOnly">
+      <label class="form-check-label" for="saleOnly">On Sale Only</label>
+    </div>
+
+    <div class="d-flex justify-content-between mt-4">
+      <button class="btn btn-outline-danger" id="clearAll">Clear all</button>
+      <button class="btn btn-outline-danger" id="applyFilter">View Products</button>
+    </div>
+  </div>
+</div>
+  </div>
+<script>
+const products = [
+  { id:1, name:"Pajama Set", price:700, colors:["yellow","black"], sizes:["M","L"], category:"men", rating:5, sale:true, new:true, img:"css/images/pro1.jpg" },
+  { id:2, name:"Red Festive Kurti", price:950, colors:["red"], sizes:["S","M"], category:"women", rating:4, sale:false, new:true, img:"css/images/pro2.jpg" },
+  { id:3, name:"White Sneakers", price:599, colors:["white"], sizes:["M"], category:"kids", rating:5, sale:false, new:true, img:"css/images/pro3.jpg" },
+  { id:4, name:"Red T-Shirt", price:400, colors:["red"], sizes:["L","XL"], category:"men", rating:4, sale:false, new:true, img:"css/images/pro4.jpg" },
+  { id:5, name:"Yellow Cap", price:250, colors:["yellow"], sizes:["S"], category:"kids", rating:5, sale:false, new:true, img:"css/images/pro5.jpg" },
+  { id:6, name:"Maroon Coat", price:1000, colors:["maroon","black"], sizes:["XL","XXL"], category:"women", rating:5, sale:true, new:false, img:"css/images/pro6.jpg" },
+];
+
+const productGrid = document.getElementById('productGrid');
+const categoryTabs = document.querySelectorAll('.category-tabs button');
+const sortSelect = document.getElementById('sortSelect');
+const filterPopup = document.getElementById('filterPopup');
+const filterBtn = document.getElementById('filterBtn');
+const closeFilter = document.getElementById('closeFilter');
+const applyFilter = document.getElementById('applyFilter');
+const clearAll = document.getElementById('clearAll');
+const saleOnlyCheckbox = document.getElementById('saleOnly');
+
+let currentCategory = 'all';
+let filters = { minPrice:0, maxPrice:10000, colors:[], sizes:[], saleOnly:false };
+
+function displayProducts(list){
+  productGrid.innerHTML = '';
+  list.forEach(p=>{
+    const stars = `<div class="py-1">${'<span class="fas fa-star"></span>'.repeat(Math.floor(p.rating))}${'<span class="far fa-star"></span>'.repeat(5-Math.floor(p.rating))}</div>`;
+    const saleTag = p.sale ? `<span class="sale">Sale</span>` : '';
+    productGrid.innerHTML += `
+      <div class="col-sm-6 col-lg-4">
+        <div class="product-list text-center mb-4">
+          <div class="product-image position-relative">
+            <a href="details.html"><img src="${p.img}" alt="${p.name}" class="img-fluid"></a>
+            <a href="wishlist.html" class="wishlist-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></a>
+            ${saleTag}
+          </div>
+          <div class="product-name pt-3">
+            <a href="details.html" class="product-title d-block mb-2">${p.name}</a>
+            <p class="mb-0 amount">Rs. ${p.price}${p.sale ? ' <del>'+(p.price+100)+'</del>':''}</p>
+            ${stars}
+            <a href="cart.html" class="add_to_Card">ADD TO CART</a>
+          </div>
+        </div>
+      </div>`;
+  });
+}
+
+function filterProducts(){
+  let filtered = products.filter(p =>
+    (currentCategory==='all' || p.category===currentCategory) &&
+    p.price>=filters.minPrice &&
+    p.price<=filters.maxPrice &&
+    (filters.colors.length===0 || p.colors.some(c=>filters.colors.includes(c))) &&
+    (filters.sizes.length===0 || p.sizes.some(s=>filters.sizes.includes(s))) &&
+    (!filters.saleOnly || p.sale)
+  );
+
+  switch(sortSelect.value){
+    case 'priceLow': filtered.sort((a,b)=>a.price-b.price); break;
+    case 'priceHigh': filtered.sort((a,b)=>b.price-a.price); break;
+    case 'new': filtered = filtered.filter(p=>p.new); break;
+    case 'rating': filtered.sort((a,b)=>b.rating-a.rating); break;
+  }
+  displayProducts(filtered);
+}
+
+
+categoryTabs.forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    categoryTabs.forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    currentCategory = tab.dataset.category;
+    filterProducts();
+  });
+});
+
+sortSelect.addEventListener('change', filterProducts);
+filterBtn.addEventListener('click', ()=>filterPopup.style.display='flex');
+closeFilter.addEventListener('click', ()=>filterPopup.style.display='none');
+applyFilter.addEventListener('click', ()=>{
+  filters.minPrice = parseInt(document.getElementById('minPrice').value)||0;
+  filters.maxPrice = parseInt(document.getElementById('maxPrice').value)||10000;
+  filters.saleOnly = saleOnlyCheckbox.checked;
+  filterPopup.style.display='none';
+  filterProducts();
+});
+clearAll.addEventListener('click', ()=>{
+  filters={minPrice:0,maxPrice:10000,colors:[],sizes:[],saleOnly:false};
+  document.getElementById('minPrice').value = 0;
+  document.getElementById('maxPrice').value = 10000;
+  saleOnlyCheckbox.checked = false;
+  document.getElementById('selectAllColors').checked = false;
+  document.getElementById('selectAllSizes').checked = false;
+  document.querySelectorAll('.color-box').forEach(b=>b.classList.remove('selected'));
+  document.querySelectorAll('.size-check').forEach(s=>s.checked=false);
+});
+
+// Color selection
+document.querySelectorAll('.color-box').forEach(box=>{
+  box.addEventListener('click', ()=>{
+    box.classList.toggle('selected');
+    const color = box.dataset.color;
+    if(box.classList.contains('selected')) filters.colors.push(color);
+    else filters.colors = filters.colors.filter(c=>c!==color);
+  });
+});
+
+document.getElementById('selectAllColors').addEventListener('change', e=>{
+  const checked=e.target.checked;
+  document.querySelectorAll('.color-box').forEach(box=>box.classList.toggle('selected',checked));
+  filters.colors = checked ? Array.from(document.querySelectorAll('.color-box')).map(b=>b.dataset.color) : [];
+});
+
+// Size selection
+document.getElementById('selectAllSizes').addEventListener('change', e=>{
+  const checked=e.target.checked;
+  document.querySelectorAll('.size-check').forEach(s=>s.checked=checked);
+  filters.sizes = checked ? Array.from(document.querySelectorAll('.size-check')).map(s=>s.value) : [];
+});
+document.querySelectorAll('.size-check').forEach(s=>{
+  s.addEventListener('change', ()=>{
+    const val=s.value;
+    if(s.checked) filters.sizes.push(val);
+    else filters.sizes=filters.sizes.filter(sz=>sz!==val);
+  });
+});
+
+displayProducts(products);
+</script>
+</body>
+</html>
